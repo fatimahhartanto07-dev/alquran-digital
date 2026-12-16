@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuranBase - Alqur'an Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="shortcut icon" href="css/logo-fav.png" type="image/x-icon">
+</head>
+<body>
+
+  <header>
+    <h1>QuranBase</h1>
+    <p>Baca Alquran dan Terjemahan bahasa Indonesia</p>
+    <input 
+    type="search" 
+    id="search-input" 
+    placeholder="Cari nama surah (contoh: Al-kahf, Yasin)..." 
+    autocomplete="off">
+
+    <div class="source-tabs">
+      <button type="button" class="source-tab-btn active" data-tab="surah">
+        Per Surah (114)
+      </button>
+      <button type="button" class="source-tab-btn" data-tab="juz">
+        Per Juz (30)
+      </button>
+    </div>
+  </header>
+  
+  <main>
+    <div id="loading">Memuat daftar Surah...</div>
+    <div id="error-box" hidden>
+      <p id="error-message">Gagal memuat data. Periksa koneksi internet kamu</p>
+      <button id="retry-btn" type="button">Coba lagi</button>
+    </div>
+
+    <div id="status-box" hidden></div>
+
+    <section id="surah-list" aria-label="Daftar Surah"></section>
+    <nav id="surah-pagination" class="pagination-bar" hidden>
+      <button id="surah-prev-btn" class="nav-btn" type="button">← Sebelumnya</button>
+      <span id="surah-page-indicator">Halaman 1 dari 8</span>
+      <button id="surah-next-btn" class="nav-btn" type="button">Selanjutnya →</button>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="css/logo-fav.png" alt="Logo Hadisly" class="footer-logo" />
+        <div class="footer-brand-text">
+          <strong>QuranBase</strong>
+          <span>Bagian dari Seri Aplikasi Islami</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <span class="footer-label">Jelajahi juga:</span>
+        <a
+          href="https://quranly-kamu.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ecosystem-pill"
+        >
+        HadisBase — Kumpulan Hadis ↗
+        </a>
+      </div>
+
+          <p>© 2026 QuranBase. Made with ❤️</p>
+
+    </div>
+  </footer>
+
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Aktifkan Mode Malam">
+    <img id="theme-icon" src="css/dark.png" alt="Ikon Tema" width="22" height="22" />
+  </button>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

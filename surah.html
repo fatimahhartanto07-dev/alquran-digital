@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baca Surah — QuranBase</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="shortcut icon" href="css/logo-fav.png" type="image/x-icon">
+  <script>
+    const savedTheme = localStorage.getItem("quranly_theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if ((savedTheme || (prefersDark ? "dark" : "light")) === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+</head>
+<body class="surah-page">
+
+  <header class="surah-hero-wrapper">
+    <div class="surah-hero-card">
+      <!-- BAGIAN 1: Identitas Surat (Tetap tampil saat di-scroll di HP) -->
+      <div class="hero-sticky-top">
+        <nav class="breadcrumb-nav" aria-label="Navigasi halaman">
+          <a href="home.html" class="crumb-link">al-quran</a>
+          <span class="crumb-sep">/</span>
+          <span id="breadcrumb-surah" class="crumb-current">memuat...</span>
+        </nav>
+
+        <div class="hero-top">
+          <div class="hero-info">
+            <span id="surah-index" class="surah-badge">SURAT 001 / 114</span>
+            <h1 id="surah-title">Memuat...</h1>
+            <p id="surah-subtitle">-</p>
+          </div>
+
+          <div class="hero-arabic-group">
+            <span id="surah-arabic-name" class="hero-arabic" lang="ar"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN 2: Kontrol Tombol & Audio (Otomatis sembunyi saat di-scroll di HP) -->
+      <div id="hero-controls" class="hero-controls-collapsible">
+        <div class="hero-actions">
+          <select id="ayat-select" class="action-control select-accent" aria-label="Lompat ke ayat">
+            <option value="">Ke ayat</option>
+          </select>
+        </div>
+
+        <div class="hero-audio-bar">
+          <select id="qari-select" class="qari-dropdown" aria-label="Pilih Qari">
+            <option value="05">Misyari Rasyid Al-Afasi</option>
+            <option value="01">Abdullah Al-Juhany</option>
+            <option value="02">Abdul Muhsin Al-Qasim</option>
+            <option value="03">Abdurrahman As-Sudais</option>
+            <option value="04">Ibrahim Al-Dossari</option>
+          </select>
+
+          <button id="play-surah-btn" class="play-mint-btn" type="button">
+            <span id="play-icon">▷</span>
+            <span id="play-text">Putar surat</span>
+          </button>
+        </div>
+
+        <audio id="surah-audio" preload="none"></audio>
+        <p id="audio-status" class="audio-status-msg"></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="loading">Memuat ayat-ayat suci Al-Qur'an...</div>
+
+    <div id="error-box" hidden>
+      <p id="error-message">Gagal memuat ayat. Pastikan nomor surah valid dan koneksi stabil.</p>
+      <button id="retry-btn" type="button">Coba Lagi</button>
+    </div>
+
+    <!-- Container Daftar Ayat -->
+    <section id="ayat-list" aria-label="Daftar Ayat"></section>
+
+    <nav id="surah-pagination" class="surah-nav" aria-label="Navigasi antar surah" hidden>
+      <a id="prev-surah-btn" href="#">← Surah Sebelumnya</a>
+      <a id="next-surah-btn" href="#">Surah Berikutnya →</a>
+
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="css/logo-fav.png" alt="Logo Hadisly" class="footer-logo" />
+        <div class="footer-brand-text">
+        <strong>QuranBase</strong>
+        <span>Bagian dari Seri Aplikasi Islami</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <span class="footer-label">Jelajahi juga:</span>
+        <a
+          href="https://quranly-kamu.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ecosystem-pill"
+        >
+        HadisBase — Kumpulan Hadis ↗
+        </a>
+      </div>
+
+          <p>© 2026 QuranBase. Made with ❤️</p>
+
+    </div>
+  </footer>
+
+  <script type="module" src="js/surah.js"></script>
+</body>
+</html>

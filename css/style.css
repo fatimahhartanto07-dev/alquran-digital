@@ -1,0 +1,1204 @@
+/* 1. Impor Font Modern (Plus Jakarta Sans) & Font Arab (Amiri) */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* 2. Variabel Warna & Tema */
+:root {
+  --primary: #0d316e; /* Hijau Emerald Islami */
+  --primary-dark: #090952;
+  --primary-light: #e6e7f4;
+  --accent-gold: #facc15;
+  --accent-sky: #38bdf8;
+  --bg-body: #f8faf9; /* Putih lembut agar mata tidak cepat lelah */
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 16px rgba(13, 110, 82, 0.08);
+  --radius: 12px;
+}
+
+[data-theme='dark'] {
+  --primary: #1048b9; /* Hijau emerald lebih terang agar kontras di latar gelap */
+  --primary-dark: #060d4e;
+  --primary-light: rgba(16, 69, 185, 0.15);
+  --bg-body: #0f172a; /* Slate gelap yang nyaman di mata */
+  --bg-card: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .ayat-arabic {
+  color: #f8fafc;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.theme-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+}
+
+.theme-toggle img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+/* 3. Reset & Pengaturan Dasar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 4. Header & Navigasi Atas */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
+  color: #ffffff;
+  padding: 1.15rem 1.25rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.25rem;
+  color: #facc15;
+}
+
+header p {
+  color: #d1fae5;
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Tombol Kembali di Halaman Surah */
+header nav {
+  max-width: 820px;
+  margin: 0 auto 1.25rem auto;
+  text-align: left;
+}
+
+header nav a {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+header nav a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* === HERO CARD HALAMAN SURAH (DISESUAIKAN DENGAN PALET ROYAL BLUE) === */
+.surah-hero-wrapper {
+  width: 100%;
+  /* Warna gradasi biru navy langsung dipasang di wrapper terluar agar full dari kiri ke kanan */
+  background: radial-gradient(
+    circle at top left,
+    var(--primary) 0%,
+    var(--primary-dark) 75%,
+    #04082e 100%
+  );
+  padding: 2rem 1.25rem 2.25rem 1.25rem;
+  box-shadow: var(--shadow-md);
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.surah-hero-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: #f8fafc;
+  box-shadow: none;
+}
+
+/* Penyesuaian border kartu saat Dark Mode aktif */
+[data-theme='dark'] .surah-hero-card {
+  border-color: var(--border-color);
+}
+
+/* Baris 1: Judul & Kaligrafi Emas */
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.surah-badge {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #facc15; /* Aksen emas cerah yang kontras dengan biru navy */
+  margin-bottom: 0.25rem;
+}
+
+.hero-info h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.hero-info p {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin-bottom: 0;
+}
+
+.hero-arabic-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #facc15;
+  line-height: 1.2;
+  padding: 1rem 2rem;
+}
+
+/* Baris 3: Ke ayat, Filter, Daftar surat */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+/* Menyamakan tampilan dropdown Ke ayat & Qari agar menyatu dengan kartu biru gelap */
+.surah-hero-card #ayat-select,
+.surah-hero-card #qari-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding-right: 2.35rem;
+  /* Ikon panah bawah (chevron) kustom berwarna terang */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 15px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Warna teks khusus masing-masing dropdown */
+.surah-hero-card #ayat-select {
+  color: #7dd3fc;
+}
+
+.surah-hero-card #qari-select {
+  color: #f8fafc;
+}
+
+/* Efek hover & focus */
+.surah-hero-card #ayat-select:hover,
+.surah-hero-card #qari-select:hover,
+.surah-hero-card #ayat-select:focus,
+.surah-hero-card #qari-select:focus {
+  border-color: #38bdf8;
+  background-color: rgba(255, 255, 255, 0.11);
+  outline: none;
+}
+
+/* Warna daftar pilihan saat dropdown dibuka */
+.surah-hero-card #ayat-select option,
+.surah-hero-card #qari-select option {
+  background-color: #090952;
+  color: #f8fafc;
+}
+
+/* Baris 4: Qari Dropdown & Tombol Putar Biru Cerah */
+.hero-audio-bar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.qari-dropdown {
+  flex: 1;
+  height: 44px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.qari-dropdown option {
+  background: #090952;
+  color: #f8fafc;
+}
+
+.play-mint-btn {
+  height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  border: none;
+  background: #38bdf8; /* Sky blue cerah yang harmonis dengan Royal Navy */
+  color: #060d4e;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.play-mint-btn:hover {
+  background: #7dd3fc;
+}
+
+.audio-status-msg {
+  font-size: 0.8rem;
+  color: #fde047;
+  margin-top: 0.6rem;
+}
+
+/* Sembunyikan teks Latin jika tombol filter diklik */
+body.hide-latin .ayat-latin {
+  display: none;
+}
+
+/* Baris atas di halaman surah (Tombol Kembali + Dropdown Ayat) */
+.surah-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+#ayat-jump-wrapper[hidden] {
+  display: none;
+}
+
+#ayat-select {
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background: var(--bg-card);
+  cursor: pointer;
+}
+
+#ayat-select option {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* 5. Input Pencarian di Beranda */
+#search-input {
+  width: 100%;
+  max-width: 520px;
+  padding: 0.85rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+#search-input:focus {
+  box-shadow: 0 0 0 3px rgba(209, 250, 229, 0.6);
+}
+
+#search-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* 6. Pemutar Audio Murottal */
+#audio-box {
+  max-width: 600px;
+  margin: 1.25rem auto 0 auto;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 1rem;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+#audio-box[hidden] {
+  display: none;
+}
+
+.qari-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+#qari-select {
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  cursor: pointer;
+}
+
+#qari-select option {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+#surah-audio {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+}
+
+#audio-status {
+  font-size: 0.85rem;
+  color: #fde68a;
+  margin-bottom: 0;
+}
+
+/* 7. Container Utama */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+/* 8. Grid Daftar 114 Surah (index.html) */
+#surah-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.surah-card a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.35rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surah-card a:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+/* Sisi Kiri Kartu */
+.surah-left {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-width: 0; /* Agar teks panjang tidak mendorong sisi kanan */
+}
+
+.surah-info h2{
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+}
+.surah-number {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.surah-meaning {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+.surah-info p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Sisi Kanan Kartu */
+.surah-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  flex-shrink: 0; /* Menjaga tulisan Arab & tempat turun tidak gepeng */
+}
+.surah-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+  margin-bottom: 0.15rem;
+}
+
+.surah-meta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Kartu daftar surah (varian item-card) */
+.item-card a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.35rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item-card a:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.card-info h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+}
+
+.card-info p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.number-badge {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.card-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+/* 9. Halaman Detail Ayat (surah.html) */
+#ayat-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ayat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ayat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ayat-number {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.ayat-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.95rem;
+  line-height: 2.3;
+  text-align: right;
+  color: #0f172a;
+  margin-bottom: 1.25rem;
+}
+
+.ayat-latin {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.ayat-translation {
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+/* 10. Navigasi Surah Sebelumnya & Berikutnya */
+.surah-nav {
+  max-width: 820px;
+  margin: 2rem auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.surah-nav[hidden] {
+  display: none;
+}
+
+.surah-nav a {
+  background: var(--bg-card);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.surah-nav a:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+#next-surah-btn {
+  margin-left: auto;
+}
+
+/* 11. Loading & Error Box */
+#loading {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+#error-box {
+  max-width: 480px;
+  margin: 2rem auto;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+#error-box[hidden] {
+  display: none;
+}
+
+#retry-btn {
+  margin-top: 1rem;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#retry-btn:hover {
+  background: #b91c1c;
+}
+
+/* back arrow */
+/* Navigasi Back Arrow & Breadcrumb di Paling Atas Header Surah */
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.crumb-sep {
+  color: rgba(255, 255, 255, 0.25);
+  user-select: none;
+}
+
+.crumb-current {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+.crumb-link {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+
+/* 12. Footer */
+/* === ECOSYSTEM FOOTER === */
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-card);
+  padding: 2rem 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.footer-brand strong {
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+/* === LOGO DI FOOTER === */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.footer-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--primary-light);
+  padding: 4px;
+}
+
+.footer-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pill-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.footer-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.ecosystem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.84rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.ecosystem-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.footer-brand-text strong {
+  color: var(--accent-gold);
+  font-size: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+/* Transisi halus untuk bagian kontrol yang bisa terlipat */
+.hero-controls-collapsible {
+  overflow: hidden;
+  max-height: 260px;
+  opacity: 1;
+  transition: max-height 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
+}
+
+/* Header Sticky & Terlipat Saat Di-scroll (Berlaku di Desktop maupun HP) */
+.surah-hero-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: padding 0.2s ease;
+}
+
+.surah-hero-wrapper.is-scrolled {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+/* Sembunyikan Ke ayat, Qari, dan Putar surat saat di-scroll */
+.surah-hero-wrapper.is-scrolled .hero-controls-collapsible {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Rampingkan bagian atas header saat menempel */
+.surah-hero-wrapper.is-scrolled .breadcrumb-nav {
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.surah-hero-wrapper.is-scrolled .hero-top {
+  margin-bottom: 0;
+  align-items: center;
+}
+
+.surah-hero-wrapper.is-scrolled .hero-info h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0;
+}
+
+.surah-hero-wrapper.is-scrolled .surah-badge,
+.surah-hero-wrapper.is-scrolled .hero-info p {
+  display: none;
+}
+
+.surah-hero-wrapper.is-scrolled .hero-arabic {
+  font-size: 2.45em;
+}
+
+/* === WELCOME SCREEN / HALAMAN SAMPUL (index.html) === */
+body.welcome-page {
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at top,
+    var(--primary) 0%,
+    var(--primary-dark) 70%,
+    #04082e 100%
+  );
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-container {
+  width: 100%;
+  max-width: 540px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.welcome-bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.welcome-logo {
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1.5rem auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.4));
+}
+
+.welcome-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 0.65rem;
+}
+
+.welcome-desc {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin-bottom: 2.25rem;
+}
+
+.welcome-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent-sky);
+  color: #060d4e;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.welcome-btn:hover {
+  background: #7dd3fc;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(56, 189, 248, 0.4);
+}
+
+/* pagination */
+
+
+.pagination-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.nav-btn {
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#surah-page-indicator {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* === TAB PER SURAH & PER JUZ === */
+.source-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.source-tab-btn {
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.source-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.source-tab-btn.active {
+  background: var(--accent-gold);
+  color: #060d4e;
+  border-color: var(--accent-gold);
+}
+
+/* === BANNER PEMBATAS SURAH DI MODE JUZ === */
+.juz-surah-divider {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #ffffff;
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius);
+  margin-top: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.juz-surah-divider strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--accent-gold);
+}
+
+.juz-surah-divider span {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.juz-surah-divider .divider-arabic {
+  font-family: 'Amiri', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+
+/* Penyesuaian tambahan khusus layar HP */
+@media (max-width: 600px) {
+    .pagination-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .surah-hero-wrapper {
+    padding: 1rem 1rem 1.15rem 1rem;
+  }
+
+  .surah-hero-wrapper.is-scrolled {
+    padding: 0.75rem 1rem;
+  }
+
+  .surah-hero-wrapper.is-scrolled .hero-info h1 {
+    font-size: 1.75rem;
+  }
+
+  .surah-hero-wrapper.is-scrolled .hero-arabic {
+    font-size: 2.45rem;
+  }
+  .welcome-bismillah {
+    font-size: 1.7rem;
+  }
+  .welcome-title {
+    font-size: 1.85rem;
+  }
+
+  #surah-page-indicator {
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .nav-btn {
+    padding: 0.9rem 1.2rem;
+    font-size: 0.7rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+}
+
+site-footer {
+    /* Padding bawah ekstra agar tidak tertutup tombol tema melayang di pojok kanan */
+    padding: 1.75rem 1rem 4.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .footer-inner {
+    gap: 1.15rem;
+  }
+
+  /* Tumpuk logo & teks brand secara vertikal agar lebih lega di layar sempit */
+  .footer-brand {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .footer-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .footer-brand-text {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  /* Sembunyikan titik pemisah di HP karena sudah tersusun atas-bawah */
+  .footer-brand-text span {
+    font-size: 0.8rem;
+  }
+
+  /* Susun label & tombol pill secara vertikal dengan area sentuh lebih besar */
+  .footer-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .ecosystem-pill {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.86rem;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    max-width: 280px;
+  }
+
+}
